@@ -1,0 +1,7 @@
+{
+  "name": "perbaikan_mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
