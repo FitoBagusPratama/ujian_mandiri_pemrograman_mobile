@@ -1,27 +1,81 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.calculator {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: white; /* Background putih */
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.display {
+  flex: 1;
+  text-align: right;
+  padding: 20px 15px;
+  background: white;
+  color: black; /* Teks hitam biar jelas */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+.display .expression {
+  font-size: 2rem;
+  opacity: 0.6;
 }
 
-#container a {
-  text-decoration: none;
+.display .result {
+  font-size: 3.5rem;
+  font-weight: bold;
+}
+
+.buttons {
+  background: white;
+  padding: 15px 0;
+}
+
+ion-button {
+  --border-radius: 50%;
+  --padding-start: 0;
+  --padding-end: 0;
+  width: 65px;
+  height: 65px;
+  font-size: 1.5rem;
+  margin: auto;
+}
+
+/* Tombol angka */
+ion-button[color="primary"] {
+  --background: #1976d2; /* Biru */
+  --color: white;
+}
+
+/* Tombol fungsi (AC, %, (), backspace) */
+ion-button[color="medium"] {
+  --background: #9e9e9e; /* Abu-abu */
+  --color: white;
+}
+
+/* Tombol operator (+, -, ×, ÷) */
+ion-button[color="warning"] {
+  --background: #f57c00; /* Orange gelap */
+  --color: white;
+}
+
+/* Tombol sama dengan */
+ion-button[color="success"] {
+  --background: #388e3c; /* Hijau */
+  --color: white;
+}
+
+/* Efek klik */
+ion-button:active {
+  filter: brightness(1.2);
+}
+
+/* Bikin tombol "0" lebih panjang */
+ion-col:has(ion-button:contains("0")) ion-button {
+  width: 140px;
+  --border-radius: 35px;
+  justify-content: flex-start;
+  padding-left: 25px;
 }
